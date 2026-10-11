@@ -12,6 +12,13 @@ Copia editada (~1:04):
   curul-afro-corto.ogg
   curul-afro-corto.wav
 
+Copia con sonido de estudio (misma voz, no es TTS):
+  curul-afro-corto-estudio.mp3  (también en ~/Downloads/curul-afro-corto-estudio.mp3)
+  curul-afro-corto-estudio.ogg
+  curul-afro-corto-estudio.wav
+  Limpieza de ruido + EQ de noticiero + mezcla con el original
+  para que siga sonando al locutor, no a voz artificial.
+
 Se dejó
   — Lead: suspensión de Winsner Sandoval, 72.241 votos, CNE vs. Libres
   — Demanda de nulidad, artículo 263 y “¿por qué se interpuso?”
