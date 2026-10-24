@@ -26,7 +26,7 @@ A real black-and-white paper, Firebase project `perspectiva-noticias` in `southa
   </a>
 </p>
 
-## ✨ Features
+## Features
 
 - A public paper with homepage, article, and admin.
 - Firebase for published content.
@@ -35,13 +35,13 @@ A real black-and-white paper, Firebase project `perspectiva-noticias` in `southa
 > [!NOTE]
 > Without published pieces, the homepage looks empty. The paper makes sense when there are articles.
 
-## 🛠️ Tech stack
+## Tech stack
 
 - **Next.js, React, and Tailwind** — the site.
 - **Firebase** — project `perspectiva-noticias`.
 - **npm** — the repo has `package-lock.json`.
 
-## 🚀 Quick start
+## Quick start
 
 ```bash
 cp .env.example .env.local
@@ -52,20 +52,20 @@ npm run dev
 > [!IMPORTANT]
 > Copy `.env.example` to `.env.local` before `npm run dev`. There is no `npm test` script.
 
-## 📖 Usage
+## Usage
 
 `npm run seed` runs `node scripts/seed-articles.mjs` and loads sample pieces.
 
 > [!TIP]
 > Publish at least one piece before showing the homepage. Otherwise it looks like a shell.
 
-## 🤝 Contributing
+## Contributing
 
 Repository by [FraVelz](https://github.com/FraVelz). Admin uses the emails in `NEXT_PUBLIC_ADMIN_EMAILS`.
 
 > [!WARNING]
 > Do not commit `.env.local`. Firebase keys stay local.
 
-## 📄 License
+## License
 
 This repository does not include a license file.

@@ -26,7 +26,7 @@ Medio real, en blanco y negro, proyecto Firebase `perspectiva-noticias` en `sout
   </a>
 </p>
 
-## ✨ Características
+## Características
 
 - Periódico público con portada, artículo y admin.
 - Firebase para el contenido publicado.
@@ -35,13 +35,13 @@ Medio real, en blanco y negro, proyecto Firebase `perspectiva-noticias` en `sout
 > [!NOTE]
 > Sin piezas publicadas, la portada se ve vacía. El medio se entiende cuando hay artículos.
 
-## 🛠️ Tecnologías
+## Tecnologías
 
 - **Next.js, React y Tailwind** — el sitio.
 - **Firebase** — proyecto `perspectiva-noticias`.
 - **npm** — hay `package-lock.json`.
 
-## 🚀 Inicio rápido
+## Inicio rápido
 
 ```bash
 cp .env.example .env.local
@@ -52,20 +52,20 @@ npm run dev
 > [!IMPORTANT]
 > Copia `.env.example` a `.env.local` antes de `npm run dev`. No hay script `npm test`.
 
-## 📖 Uso
+## Uso
 
 `npm run seed` ejecuta `node scripts/seed-articles.mjs` y carga piezas de ejemplo.
 
 > [!TIP]
 > Publica al menos una pieza antes de enseñar la portada. Si no, parece un cascarón.
 
-## 🤝 Contribuir
+## Contribuir
 
 Repositorio de [FraVelz](https://github.com/FraVelz). El admin usa los correos de `NEXT_PUBLIC_ADMIN_EMAILS`.
 
 > [!WARNING]
 > No subas `.env.local`. Las claves de Firebase se quedan en local.
 
-## 📄 Licencia
+## Licencia
 
 Este repositorio no incluye un archivo de licencia.
