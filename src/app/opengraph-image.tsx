@@ -1,4 +1,9 @@
-import { OG_ALT, OG_CONTENT_TYPE, OG_SIZE, renderSiteOgImage } from "@/lib/og-card";
+import {
+  OG_ALT,
+  OG_CONTENT_TYPE,
+  OG_SIZE,
+  renderSiteOgImage,
+} from "@/lib/og-card";
 
 export const runtime = "nodejs";
 export const alt = OG_ALT;

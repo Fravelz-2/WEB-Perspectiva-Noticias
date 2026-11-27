@@ -13,7 +13,11 @@ export function IconUser({ className = "h-4 w-4" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
       <circle cx="12" cy="8" r="3.2" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M5 19.2c1.6-3 4-4.5 7-4.5s5.4 1.5 7 4.5" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M5 19.2c1.6-3 4-4.5 7-4.5s5.4 1.5 7 4.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
     </svg>
   );
 }
@@ -21,7 +25,11 @@ export function IconUser({ className = "h-4 w-4" }: IconProps) {
 export function IconMenu({ className = "h-5 w-5" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-      <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M4 7h16M4 12h16M4 17h16"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
     </svg>
   );
 }
@@ -37,7 +45,11 @@ export function IconClose({ className = "h-5 w-5" }: IconProps) {
 export function IconPencil({ className = "h-4 w-4" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-      <path d="M4 20h4l11-11-4-4L4 16v4z" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M4 20h4l11-11-4-4L4 16v4z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
     </svg>
   );
 }
@@ -82,7 +94,15 @@ export function IconCloud({ className = "h-8 w-8" }: IconProps) {
 export function IconInstagram({ className = "h-4 w-4" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-      <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" stroke="currentColor" strokeWidth="1.5" />
+      <rect
+        x="3.5"
+        y="3.5"
+        width="17"
+        height="17"
+        rx="4.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
       <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.5" />
       <circle cx="17.15" cy="6.85" r="0.95" fill="currentColor" />
     </svg>
@@ -105,7 +125,15 @@ export function IconTikTok({ className = "h-4 w-4" }: IconProps) {
 export function IconYouTube({ className = "h-4 w-4" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-      <rect x="2.5" y="6" width="19" height="12" rx="3.2" stroke="currentColor" strokeWidth="1.5" />
+      <rect
+        x="2.5"
+        y="6"
+        width="19"
+        height="12"
+        rx="3.2"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
       <path d="M10.2 9.6v4.8l4.6-2.4-4.6-2.4z" fill="currentColor" />
     </svg>
   );

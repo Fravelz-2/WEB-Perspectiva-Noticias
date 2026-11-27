@@ -8,7 +8,10 @@ const PARENT = `projects/${PROJECT}/databases/(default)/documents`;
 
 function token() {
   const cfg = JSON.parse(
-    readFileSync(join(homedir(), ".config/configstore/firebase-tools.json"), "utf8"),
+    readFileSync(
+      join(homedir(), ".config/configstore/firebase-tools.json"),
+      "utf8",
+    ),
   );
   return cfg.tokens.access_token as string;
 }

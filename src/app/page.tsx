@@ -11,7 +11,8 @@ export const revalidate = 60;
 
 export default async function HomePage() {
   const articles = await getPublishedArticles();
-  const { featured, secondary, rest, breaking, opinion, mundo, cultura } = pickHomeLayout(articles);
+  const { featured, secondary, rest, breaking, opinion, mundo, cultura } =
+    pickHomeLayout(articles);
   const lead = featured ? splitParagraphs(featured.body)[0] : "";
   const quote = opinion[0];
 
@@ -21,13 +22,17 @@ export default async function HomePage() {
         {featured ? (
           <section className="grid gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(16rem,0.85fr)]">
             <article>
-              <p className="font-[family-name:var(--font-sans)] text-[11px] uppercase tracking-[0.24em] text-blue">
+              <p className="text-blue font-[family-name:var(--font-sans)] text-[11px] tracking-[0.24em] uppercase">
                 {featured.kicker}
               </p>
               <h1 className="mt-2 font-[family-name:var(--font-display)] text-[2rem] leading-[1.05] sm:text-5xl lg:text-[3.35rem]">
-                <Link href={`/articulo/${featured.slug}`}>{featured.title}</Link>
+                <Link href={`/articulo/${featured.slug}`}>
+                  {featured.title}
+                </Link>
               </h1>
-              <p className="mt-4 max-w-3xl text-base leading-relaxed sm:text-lg">{featured.dek}</p>
+              <p className="mt-4 max-w-3xl text-base leading-relaxed sm:text-lg">
+                {featured.dek}
+              </p>
               <div className="mt-5">
                 <PressPhoto
                   src={featured.coverImage}
@@ -36,11 +41,11 @@ export default async function HomePage() {
                   priority
                 />
               </div>
-              <p className="mt-3 font-[family-name:var(--font-sans)] text-[12px] text-muted">
+              <p className="text-muted mt-3 font-[family-name:var(--font-sans)] text-[12px]">
                 Por {featured.authorName} · {featured.authorTitle}
               </p>
             </article>
-            <aside className="border-t border-ink pt-4 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
+            <aside className="border-ink border-t pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-7">
               {secondary.map((article) => (
                 <StoryRow key={article.id} article={article} />
               ))}
@@ -48,44 +53,62 @@ export default async function HomePage() {
           </section>
         ) : null}
 
-        <section className="mt-10 grid gap-8 border-t-[3px] border-ink pt-6 sm:grid-cols-2 xl:grid-cols-5">
+        <section className="border-ink mt-10 grid gap-8 border-t-[3px] pt-6 sm:grid-cols-2 xl:grid-cols-5">
           {featured ? (
             <div>
               <p className="drop-cap text-[1.02rem] leading-8">{lead}</p>
-              <Link href={`/articulo/${featured.slug}`} className="mt-3 inline-block text-sm">
+              <Link
+                href={`/articulo/${featured.slug}`}
+                className="mt-3 inline-block text-sm"
+              >
                 Continuar en portada
               </Link>
             </div>
           ) : null}
           {quote ? (
-            <blockquote className="border-l-2 border-ink pl-4">
-              <p className="font-[family-name:var(--font-display)] text-[1.65rem] italic leading-snug">
+            <blockquote className="border-ink border-l-2 pl-4">
+              <p className="font-[family-name:var(--font-display)] text-[1.65rem] leading-snug italic">
                 “{quote.dek}”
               </p>
-              <footer className="mt-3 font-[family-name:var(--font-sans)] text-[11px] uppercase tracking-[0.16em] text-muted">
+              <footer className="text-muted mt-3 font-[family-name:var(--font-sans)] text-[11px] tracking-[0.16em] uppercase">
                 {quote.authorName} · {quote.authorTitle}
               </footer>
-              <Link href={`/articulo/${quote.slug}`} className="mt-3 inline-block text-sm">
+              <Link
+                href={`/articulo/${quote.slug}`}
+                className="mt-3 inline-block text-sm"
+              >
                 Leer columna
               </Link>
             </blockquote>
           ) : null}
           <div className="space-y-5">
-            <h2 className="font-[family-name:var(--font-sans)] text-[11px] uppercase tracking-[0.24em]">
+            <h2 className="font-[family-name:var(--font-sans)] text-[11px] tracking-[0.24em] uppercase">
               Mundo
             </h2>
             {(mundo.length ? mundo : rest).slice(0, 2).map((article) => (
-              <StoryLink key={article.id} article={article} dek={false} pageMark />
+              <StoryLink
+                key={article.id}
+                article={article}
+                dek={false}
+                pageMark
+              />
             ))}
           </div>
           <div className="space-y-5">
-            <h2 className="font-[family-name:var(--font-sans)] text-[11px] uppercase tracking-[0.24em]">
+            <h2 className="font-[family-name:var(--font-sans)] text-[11px] tracking-[0.24em] uppercase">
               Cultura
             </h2>
-            {(cultura.length ? cultura : rest.slice(2, 4)).slice(0, 2).map((article) => (
-              <StoryLink key={article.id} article={article} dek={false} pageMark />
-            ))}
-            <h2 className="pt-4 font-[family-name:var(--font-sans)] text-[11px] uppercase tracking-[0.24em]">
+            {(cultura.length ? cultura : rest.slice(2, 4))
+              .slice(0, 2)
+              .map((article) => (
+                <StoryLink
+                  key={article.id}
+                  article={article}
+                  dek={false}
+                  pageMark
+                />
+              ))}
+            <h2 className="pt-4 font-[family-name:var(--font-sans)] text-[11px] tracking-[0.24em] uppercase">
               Opinión
             </h2>
             {opinion.map((article) => (
@@ -98,7 +121,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section className="mt-10 grid gap-8 border-t border-ink pt-6 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="border-ink mt-10 grid gap-8 border-t pt-6 sm:grid-cols-2 lg:grid-cols-4">
           {rest.slice(0, 4).map((article) => (
             <StoryLink key={article.id} article={article} />
           ))}

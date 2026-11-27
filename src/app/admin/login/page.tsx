@@ -29,18 +29,25 @@ export default function AdminLoginPage() {
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
       <BrandMark href="/" />
       <Tagline />
-      <h1 className="mt-8 font-[family-name:var(--font-display)] text-3xl">Mesa de redacción</h1>
+      <h1 className="mt-8 font-[family-name:var(--font-display)] text-3xl">
+        Mesa de redacción
+      </h1>
       {!configured ? (
-        <p className="mt-4 text-sm text-breaking">Falta la configuración de Firebase en .env.local.</p>
+        <p className="text-breaking mt-4 text-sm">
+          Falta la configuración de Firebase en .env.local.
+        </p>
       ) : (
-        <form onSubmit={onSubmit} className="mt-6 space-y-4 font-[family-name:var(--font-sans)]">
+        <form
+          onSubmit={onSubmit}
+          className="mt-6 space-y-4 font-[family-name:var(--font-sans)]"
+        >
           <input
             type="email"
             required
             placeholder="Correo"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full border border-ink bg-paper px-3 py-2"
+            className="border-ink bg-paper w-full border px-3 py-2"
           />
           <input
             type="password"
@@ -49,12 +56,12 @@ export default function AdminLoginPage() {
             placeholder="Contraseña"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full border border-ink bg-paper px-3 py-2"
+            className="border-ink bg-paper w-full border px-3 py-2"
           />
-          {error ? <p className="text-sm text-breaking">{error}</p> : null}
+          {error ? <p className="text-breaking text-sm">{error}</p> : null}
           <button
             type="submit"
-            className="w-full border border-ink bg-ink py-2 text-[11px] uppercase tracking-[0.2em] text-paper"
+            className="border-ink bg-ink text-paper w-full border py-2 text-[11px] tracking-[0.2em] uppercase"
           >
             {mode === "login" ? "Entrar" : "Crear cuenta"}
           </button>
@@ -65,7 +72,9 @@ export default function AdminLoginPage() {
         className="mt-4 text-left text-sm underline"
         onClick={() => setMode(mode === "login" ? "register" : "login")}
       >
-        {mode === "login" ? "Crear primera cuenta de redacción" : "Ya tengo cuenta"}
+        {mode === "login"
+          ? "Crear primera cuenta de redacción"
+          : "Ya tengo cuenta"}
       </button>
     </main>
   );

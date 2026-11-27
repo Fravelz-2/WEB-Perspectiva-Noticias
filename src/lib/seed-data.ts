@@ -26,7 +26,8 @@ El desenlace de esta semana no solo define el texto de las reformas. Define, sob
     authorName: "Camila Rodríguez",
     authorTitle: "Redacción Política",
     coverImage: "/press/plaza-bolivar.jpg",
-    coverCaption: "Plaza histórica y edificios de gobierno, referencia visual de la jornada legislativa.",
+    coverCaption:
+      "Plaza histórica y edificios de gobierno, referencia visual de la jornada legislativa.",
     status: "published",
     featured: true,
     breaking: true,
@@ -50,7 +51,8 @@ La pregunta para octubre no es si el dólar va a moverse. Es cuánto de esa vola
     authorName: "Andrés Molina",
     authorTitle: "Redacción Economía",
     coverImage: "/press/dolar-prensa.jpg",
-    coverCaption: "Billetes de dólar como símbolo de la presión cambiaria sobre la TRM.",
+    coverCaption:
+      "Billetes de dólar como símbolo de la presión cambiaria sobre la TRM.",
     status: "published",
     featured: false,
     breaking: false,
@@ -74,7 +76,8 @@ Si el plan no llega completo, el tribunal dejó abierta la puerta a un seguimien
     authorName: "Helena Vargas",
     authorTitle: "Redacción Justicia",
     coverImage: "/press/mazo-prensa.jpg",
-    coverCaption: "Mazo y códigos: la Corte exige un plan de salud con indicadores públicos.",
+    coverCaption:
+      "Mazo y códigos: la Corte exige un plan de salud con indicadores públicos.",
     status: "published",
     featured: false,
     breaking: false,
@@ -98,7 +101,8 @@ El piloto durará seis meses. Al final, el Gobierno tendrá que elegir entre tra
     authorName: "Mateo Rincón",
     authorTitle: "Unidad de Datos",
     coverImage: "/press/capitolio-nacional.jpg",
-    coverCaption: "El piloto de IA en contratación pública reabre el debate sobre auditoría algorítmica.",
+    coverCaption:
+      "El piloto de IA en contratación pública reabre el debate sobre auditoría algorítmica.",
     status: "published",
     featured: false,
     breaking: false,
@@ -122,7 +126,8 @@ La clave del segundo semestre está en la inversión privada. Sin esa palanca, e
     authorName: "Laura Castaño",
     authorTitle: "Redacción Economía",
     coverImage: "/press/bogota-noche.jpg",
-    coverCaption: "Skyline nocturno: el dato de crecimiento no alcanza aún a revertir la debilidad de la inversión.",
+    coverCaption:
+      "Skyline nocturno: el dato de crecimiento no alcanza aún a revertir la debilidad de la inversión.",
     status: "published",
     featured: false,
     breaking: false,
@@ -131,7 +136,8 @@ La clave del segundo semestre está en la inversión privada. Sin esa palanca, e
   },
   {
     id: "dialogo-congreso-gobierno-oposicion",
-    title: "Gobierno y oposición se citan para relanzar el diálogo en el Congreso",
+    title:
+      "Gobierno y oposición se citan para relanzar el diálogo en el Congreso",
     slug: "dialogo-congreso-gobierno-oposicion",
     dek: "La mesa busca destrabar la agenda legislativa después de semanas de choques por el reglamento y el orden del día.",
     body: `Tras tres semanas de bloqueo, las bancadas acordaron una mesa de diálogo para reordenar la agenda. No hay compromisos de voto. Hay, al menos, una tregua de procedimiento.
@@ -146,7 +152,8 @@ Si la mesa sobrevive a su segunda reunión, el semestre puede recuperarse. Si no
     authorName: "Julián Pardo",
     authorTitle: "Redacción Congreso",
     coverImage: "/press/capitolio-nacional.jpg",
-    coverCaption: "El Congreso busca una tregua de procedimiento para destrabar la agenda.",
+    coverCaption:
+      "El Congreso busca una tregua de procedimiento para destrabar la agenda.",
     status: "published",
     featured: false,
     breaking: false,
@@ -170,7 +177,8 @@ Colombia no puede resolver sola una ruta que atraviesa media región. Tampoco pu
     authorName: "Sofía Beltrán",
     authorTitle: "Corresponsalía Internacional",
     coverImage: "/press/caribe-prensa.jpg",
-    coverCaption: "El Caribe vuelve al centro de la agenda diplomática por las rutas migratorias.",
+    coverCaption:
+      "El Caribe vuelve al centro de la agenda diplomática por las rutas migratorias.",
     status: "published",
     featured: false,
     breaking: true,
@@ -195,7 +203,8 @@ Si la Bienal sostiene esa disciplina hasta el cierre, habrá logrado algo raro e
     authorTitle: "Crítica de arte",
     coverImage:
       "https://images.unsplash.com/photo-1499781350541-7783f6c6a0c8?auto=format&fit=crop&w=1400&q=80",
-    coverCaption: "La Bienal desplaza el monumento y pone el documento en el centro de la sala.",
+    coverCaption:
+      "La Bienal desplaza el monumento y pone el documento en el centro de la sala.",
     status: "published",
     featured: false,
     breaking: false,
@@ -220,7 +229,8 @@ La tarea de la dirección editorial de un medio no es dictar la transacción. Es
     authorTitle: "Directora editorial",
     coverImage:
       "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1400&q=80",
-    coverCaption: "Columna de la dirección editorial sobre el oficio de acordar sin diluir.",
+    coverCaption:
+      "Columna de la dirección editorial sobre el oficio de acordar sin diluir.",
     status: "published",
     featured: false,
     breaking: false,
@@ -245,7 +255,8 @@ Este reportaje no pretende agotar el fenómeno. Pretende volverlo ilegible para 
     authorTitle: "Unidad de Investigación",
     coverImage:
       "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80",
-    coverCaption: "El cruce de datos satelitales y mercantiles revela una red que ya no es informal.",
+    coverCaption:
+      "El cruce de datos satelitales y mercantiles revela una red que ya no es informal.",
     status: "published",
     featured: false,
     breaking: false,

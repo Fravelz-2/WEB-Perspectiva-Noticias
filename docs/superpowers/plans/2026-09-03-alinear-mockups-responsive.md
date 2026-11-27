@@ -22,6 +22,7 @@
 ### Task 1: Fotos de prensa locales
 
 **Files:**
+
 - Create: `public/press/plaza-bolivar.jpg`, `capitolio-nacional.jpg`, `bogota-noche.jpg`, `dolar-prensa.jpg`, `mazo-prensa.jpg`, `caribe-prensa.jpg`
 - Modify: `src/lib/seed-data.ts` (coverImage → `/press/...`)
 
@@ -32,6 +33,7 @@
 ### Task 2: Cromado de edición (cabecera + nav + ticker)
 
 **Files:**
+
 - Create: `src/components/icons.tsx`, `src/components/site-header.tsx`, `src/components/edition-shell.tsx`
 - Modify: `src/components/masthead.tsx`, `src/components/site-nav.tsx`, `src/components/breaking-ticker.tsx`, `src/components/brand-mark.tsx`, `src/app/globals.css`
 
@@ -43,6 +45,7 @@
 ### Task 3: Portada broadsheet
 
 **Files:**
+
 - Modify: `src/app/page.tsx`, `src/lib/articles.ts` (`pickHomeLayout`), widgets clima/mercados, `src/components/story-link.tsx`, `src/components/press-photo.tsx`
 
 - [x] Hero ~3/4 + riel 3 notas con miniatura
@@ -52,6 +55,7 @@
 ### Task 4: Artículo y secciones
 
 **Files:**
+
 - Modify: `src/app/articulo/[slug]/page.tsx`, `src/app/seccion/[slug]/page.tsx`, `src/app/buscar/page.tsx`, `src/app/not-found.tsx`, `src/app/suscribirse/page.tsx`
 
 - [x] Cuerpo justificado; 3 columnas desde `lg`; 1 columna en móvil
@@ -61,6 +65,7 @@
 ### Task 5: Admin mesa de redacción
 
 **Files:**
+
 - Modify: `src/components/admin/admin-shell.tsx`, `src/app/admin/articulos/page.tsx`
 - Create: `src/app/admin/categorias/page.tsx`, `src/app/admin/autores/page.tsx`
 

@@ -7,7 +7,10 @@ const LOCATION = "southamerica-east1";
 
 function token() {
   const cfg = JSON.parse(
-    readFileSync(join(homedir(), ".config/configstore/firebase-tools.json"), "utf8"),
+    readFileSync(
+      join(homedir(), ".config/configstore/firebase-tools.json"),
+      "utf8",
+    ),
   );
   const access = cfg.tokens?.access_token;
   if (!access) throw new Error("No hay access_token de Firebase CLI");
@@ -31,7 +34,8 @@ async function api(url, { method = "GET", body } = {}) {
     json = { raw: text };
   }
   if (!res.ok) {
-    const err = json.error?.message || json.error?.status || text || res.statusText;
+    const err =
+      json.error?.message || json.error?.status || text || res.statusText;
     const e = new Error(`${method} ${url} → ${res.status}: ${err}`);
     e.status = res.status;
     e.body = json;
@@ -79,7 +83,11 @@ async function createFirestore() {
         console.log("Firestore (default) ya existe");
         return;
       }
-      if (err.status === 403 || err.status === 429 || msg.includes("has not been used")) {
+      if (
+        err.status === 403 ||
+        err.status === 429 ||
+        msg.includes("has not been used")
+      ) {
         console.log("Esperando propagación de la API Firestore…");
         await wait(8000);
         continue;
@@ -99,7 +107,10 @@ async function enableEmailAuth() {
     );
     console.log("Identity Platform inicializado");
   } catch (err) {
-    if (err.status !== 409 && !String(err.message).toLowerCase().includes("already")) {
+    if (
+      err.status !== 409 &&
+      !String(err.message).toLowerCase().includes("already")
+    ) {
       console.log("initializeAuth:", err.message);
     }
   }

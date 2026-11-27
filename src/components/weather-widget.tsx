@@ -47,8 +47,8 @@ export function WeatherWidget() {
   }, []);
 
   return (
-    <aside className="border border-ink p-4">
-      <h2 className="font-[family-name:var(--font-sans)] text-[11px] uppercase tracking-[0.28em]">
+    <aside className="border-ink border p-4">
+      <h2 className="font-[family-name:var(--font-sans)] text-[11px] tracking-[0.28em] uppercase">
         Clima · Bogotá
       </h2>
       <div className="mt-3 flex items-center gap-3">
@@ -57,7 +57,7 @@ export function WeatherWidget() {
           {weather ? `${weather.temp}°` : "—"}
         </p>
       </div>
-      <p className="mt-2 font-[family-name:var(--font-sans)] text-[11px] uppercase tracking-[0.12em] text-muted">
+      <p className="text-muted mt-2 font-[family-name:var(--font-sans)] text-[11px] tracking-[0.12em] uppercase">
         Humedad {weather?.humidity ?? "—"}% · Viento {weather?.wind ?? "—"} km/h
       </p>
     </aside>

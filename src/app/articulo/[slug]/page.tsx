@@ -3,11 +3,19 @@ import { EditionShell } from "@/components/edition-shell";
 import { PressPhoto } from "@/components/press-photo";
 import { RelatedNote } from "@/components/story-link";
 import { getArticleBySlug, getPublishedArticles } from "@/lib/articles";
-import { estimateReadMinutes, formatBylineDate, splitParagraphs } from "@/lib/format";
+import {
+  estimateReadMinutes,
+  formatBylineDate,
+  splitParagraphs,
+} from "@/lib/format";
 
 export const revalidate = 60;
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   if (!article) return { title: "Artículo" };
@@ -33,32 +41,46 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ArticlePage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const article = await getArticleBySlug(slug);
   if (!article) notFound();
   const all = await getPublishedArticles();
-  const related = all.filter((a) => a.id !== article.id && a.section === article.section).slice(0, 5);
+  const related = all
+    .filter((a) => a.id !== article.id && a.section === article.section)
+    .slice(0, 5);
   const paragraphs = splitParagraphs(article.body);
   const ticker = all.filter((a) => a.breaking);
 
   return (
     <EditionShell current={article.section} ticker={ticker}>
-      <main className="mx-auto grid max-w-6xl gap-10 px-4 py-8 lg:grid-cols-[minmax(0,1fr)_17rem] sm:px-6">
+      <main className="mx-auto grid max-w-6xl gap-10 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <article>
-          <p className="font-[family-name:var(--font-sans)] text-[11px] uppercase tracking-[0.24em] text-blue">
+          <p className="text-blue font-[family-name:var(--font-sans)] text-[11px] tracking-[0.24em] uppercase">
             {article.kicker}
           </p>
           <h1 className="mt-3 max-w-4xl font-[family-name:var(--font-display)] text-[2rem] leading-[1.08] sm:text-5xl">
             {article.title}
           </h1>
-          <p className="mt-4 max-w-3xl text-lg italic leading-relaxed text-muted sm:text-xl">{article.dek}</p>
-          <p className="mt-4 font-[family-name:var(--font-sans)] text-[12px] text-muted">
-            Por {article.authorName} | {article.authorTitle} · {formatBylineDate(article.publishedAt)} ·{" "}
+          <p className="text-muted mt-4 max-w-3xl text-lg leading-relaxed italic sm:text-xl">
+            {article.dek}
+          </p>
+          <p className="text-muted mt-4 font-[family-name:var(--font-sans)] text-[12px]">
+            Por {article.authorName} | {article.authorTitle} ·{" "}
+            {formatBylineDate(article.publishedAt)} ·{" "}
             {estimateReadMinutes(article.body)} min de lectura
           </p>
           <div className="mt-6">
-            <PressPhoto src={article.coverImage} alt={article.title} caption={article.coverCaption} priority />
+            <PressPhoto
+              src={article.coverImage}
+              alt={article.title}
+              caption={article.coverCaption}
+              priority
+            />
           </div>
           <div className="article-columns mt-8 text-[1.05rem] leading-8">
             {paragraphs.map((p, i) => (
@@ -68,8 +90,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             ))}
           </div>
         </article>
-        <aside className="h-fit lg:border-l lg:border-ink lg:pl-6">
-          <h2 className="font-[family-name:var(--font-sans)] text-[11px] uppercase tracking-[0.24em]">
+        <aside className="lg:border-ink h-fit lg:border-l lg:pl-6">
+          <h2 className="font-[family-name:var(--font-sans)] text-[11px] tracking-[0.24em] uppercase">
             Notas relacionadas
           </h2>
           <div className="mt-2">

@@ -12,7 +12,9 @@ const firebaseConfig = {
 };
 
 export function isFirebaseConfigured() {
-  return Boolean(firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId);
+  return Boolean(
+    firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId,
+  );
 }
 
 export function getFirebaseApp() {

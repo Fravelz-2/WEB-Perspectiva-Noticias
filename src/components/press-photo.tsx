@@ -15,10 +15,15 @@ export function PressPhoto({
   className?: string;
   ratio?: "16/9" | "4/3" | "1/1";
 }) {
-  const aspect = ratio === "4/3" ? "aspect-[4/3]" : ratio === "1/1" ? "aspect-square" : "aspect-[16/9]";
+  const aspect =
+    ratio === "4/3"
+      ? "aspect-[4/3]"
+      : ratio === "1/1"
+        ? "aspect-square"
+        : "aspect-[16/9]";
   return (
     <figure className={className}>
-      <div className={`relative overflow-hidden bg-paper-2 ${aspect}`}>
+      <div className={`bg-paper-2 relative overflow-hidden ${aspect}`}>
         <Image
           src={src}
           alt={alt}
@@ -29,7 +34,7 @@ export function PressPhoto({
         />
       </div>
       {caption ? (
-        <figcaption className="mt-2 font-[family-name:var(--font-sans)] text-[11px] leading-snug text-muted">
+        <figcaption className="text-muted mt-2 font-[family-name:var(--font-sans)] text-[11px] leading-snug">
           {caption}
         </figcaption>
       ) : null}

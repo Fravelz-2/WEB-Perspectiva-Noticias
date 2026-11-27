@@ -38,7 +38,7 @@ export function ChannelLinks({
               aria-label={`${channel.label} (se abre en una pestaña nueva)`}
               className={
                 isIcons
-                  ? "inline-flex p-2 hover:text-blue"
+                  ? "hover:text-blue inline-flex p-2"
                   : "inline-flex items-center gap-2"
               }
             >

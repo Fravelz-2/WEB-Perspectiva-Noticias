@@ -19,7 +19,9 @@ export default function EditArticlePage() {
 
   return (
     <div>
-      <h1 className="mb-6 font-[family-name:var(--font-display)] text-4xl">Editar pieza</h1>
+      <h1 className="mb-6 font-[family-name:var(--font-display)] text-4xl">
+        Editar pieza
+      </h1>
       <ArticleForm article={article} />
     </div>
   );

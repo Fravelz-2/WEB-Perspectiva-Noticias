@@ -4,7 +4,15 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/brand-mark";
-import { IconClose, IconDoc, IconFolder, IconMenu, IconPencil, IconPlus, IconUser } from "@/components/icons";
+import {
+  IconClose,
+  IconDoc,
+  IconFolder,
+  IconMenu,
+  IconPencil,
+  IconPlus,
+  IconUser,
+} from "@/components/icons";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { useAuth } from "./auth-provider";
 
@@ -34,16 +42,20 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   if (isLogin) return <>{children}</>;
   if (loading || !user) {
-    return <p className="p-10 font-[family-name:var(--font-sans)] text-sm text-muted">Cargando mesa…</p>;
+    return (
+      <p className="text-muted p-10 font-[family-name:var(--font-sans)] text-sm">
+        Cargando mesa…
+      </p>
+    );
   }
 
   const nav = (
     <>
       <BrandMark size={48} href="/" />
-      <p className="mt-4 font-[family-name:var(--font-sans)] text-[10px] uppercase tracking-[0.22em] text-muted">
+      <p className="text-muted mt-4 font-[family-name:var(--font-sans)] text-[10px] tracking-[0.22em] uppercase">
         Mesa de redacción
       </p>
-      <nav className="mt-6 flex flex-col gap-1 font-[family-name:var(--font-sans)] text-[12px] uppercase tracking-[0.16em]">
+      <nav className="mt-6 flex flex-col gap-1 font-[family-name:var(--font-sans)] text-[12px] tracking-[0.16em] uppercase">
         {LINKS.map((link) => {
           const Icon = link.icon;
           const active = pathname === link.href;
@@ -62,10 +74,16 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="mt-8 space-y-3 text-sm">
         <p className="text-muted">{user.email}</p>
         {!isAdmin ? (
-          <p className="text-breaking">Esta cuenta no está en la lista de redacción.</p>
+          <p className="text-breaking">
+            Esta cuenta no está en la lista de redacción.
+          </p>
         ) : null}
         <ThemeToggle compact />
-        <button type="button" className="block underline" onClick={() => logout()}>
+        <button
+          type="button"
+          className="block underline"
+          onClick={() => logout()}
+        >
           Salir
         </button>
       </div>
@@ -74,14 +92,21 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen md:grid md:grid-cols-[16rem_minmax(0,1fr)]">
-      <div className="flex items-center justify-between border-b border-ink px-4 py-3 md:hidden">
+      <div className="border-ink flex items-center justify-between border-b px-4 py-3 md:hidden">
         <BrandMark size={40} href="/" />
-        <button type="button" className="border border-ink p-2" onClick={() => setOpen((v) => !v)} aria-label="Menú">
+        <button
+          type="button"
+          className="border-ink border p-2"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Menú"
+        >
           {open ? <IconClose /> : <IconMenu />}
         </button>
       </div>
-      {open ? <aside className="border-b border-ink p-5 md:hidden">{nav}</aside> : null}
-      <aside className="hidden border-r border-ink p-5 md:block">{nav}</aside>
+      {open ? (
+        <aside className="border-ink border-b p-5 md:hidden">{nav}</aside>
+      ) : null}
+      <aside className="border-ink hidden border-r p-5 md:block">{nav}</aside>
       <div className="p-4 sm:p-8">{children}</div>
     </div>
   );

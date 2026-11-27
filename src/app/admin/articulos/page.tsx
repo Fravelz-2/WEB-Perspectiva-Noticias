@@ -9,7 +9,7 @@ import type { Article } from "@/lib/types";
 
 function StatusBadge({ status }: { status: Article["status"] }) {
   return (
-    <span className="inline-block border border-ink px-2 py-0.5 font-[family-name:var(--font-sans)] text-[10px] uppercase tracking-[0.16em]">
+    <span className="border-ink inline-block border px-2 py-0.5 font-[family-name:var(--font-sans)] text-[10px] tracking-[0.16em] uppercase">
       {status === "published" ? "Publicado" : "Borrador"}
     </span>
   );
@@ -33,30 +33,41 @@ export default function ArticlesAdminPage() {
   }, [isAdmin]);
 
   if (!isAdmin) {
-    return <p>Esta cuenta no puede editar. Usa el correo autorizado en NEXT_PUBLIC_ADMIN_EMAILS.</p>;
+    return (
+      <p>
+        Esta cuenta no puede editar. Usa el correo autorizado en
+        NEXT_PUBLIC_ADMIN_EMAILS.
+      </p>
+    );
   }
 
   return (
     <div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-[family-name:var(--font-display)] text-4xl">Artículos</h1>
-          <p className="mt-1 text-muted">Administra y organiza el contenido editorial.</p>
+          <h1 className="font-[family-name:var(--font-display)] text-4xl">
+            Artículos
+          </h1>
+          <p className="text-muted mt-1">
+            Administra y organiza el contenido editorial.
+          </p>
         </div>
         <Link
-          className="inline-flex items-center justify-center bg-[#efe7d6] px-4 py-2 font-[family-name:var(--font-sans)] text-[11px] uppercase tracking-[0.16em] text-[#121212]"
+          className="inline-flex items-center justify-center bg-[#efe7d6] px-4 py-2 font-[family-name:var(--font-sans)] text-[11px] tracking-[0.16em] text-[#121212] uppercase"
           href="/admin/articulos/nuevo"
         >
           Nuevo artículo
         </Link>
       </div>
-      {error ? <p className="mt-4 text-breaking">{error}</p> : null}
+      {error ? <p className="text-breaking mt-4">{error}</p> : null}
 
       <div className="mt-6 space-y-3 md:hidden">
         {articles.map((article) => (
-          <article key={article.id} className="border border-ink p-4">
-            <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight">{article.title}</h2>
-            <p className="mt-2 font-[family-name:var(--font-sans)] text-[11px] uppercase tracking-[0.14em] text-muted">
+          <article key={article.id} className="border-ink border p-4">
+            <h2 className="font-[family-name:var(--font-display)] text-xl leading-tight">
+              {article.title}
+            </h2>
+            <p className="text-muted mt-2 font-[family-name:var(--font-sans)] text-[11px] tracking-[0.14em] uppercase">
               {article.section} · {formatBylineDate(article.publishedAt)}
             </p>
             <div className="mt-3 flex items-center justify-between">
@@ -80,9 +91,9 @@ export default function ArticlesAdminPage() {
         ))}
       </div>
 
-      <div className="mt-6 hidden overflow-x-auto border border-ink md:block">
+      <div className="border-ink mt-6 hidden overflow-x-auto border md:block">
         <table className="w-full min-w-[640px] text-left text-sm">
-          <thead className="font-[family-name:var(--font-sans)] text-[10px] uppercase tracking-[0.18em]">
+          <thead className="font-[family-name:var(--font-sans)] text-[10px] tracking-[0.18em] uppercase">
             <tr>
               <th className="px-4 py-3">Título</th>
               <th>Sección</th>
@@ -93,15 +104,22 @@ export default function ArticlesAdminPage() {
           </thead>
           <tbody>
             {articles.map((article) => (
-              <tr key={article.id} className="border-t border-[var(--rule-soft)]">
+              <tr
+                key={article.id}
+                className="border-t border-[var(--rule-soft)]"
+              >
                 <td className="px-4 py-3 pr-4 font-[family-name:var(--font-display)] text-lg">
                   {article.title}
                 </td>
-                <td className="uppercase tracking-[0.12em] text-[11px]">{article.section}</td>
+                <td className="text-[11px] tracking-[0.12em] uppercase">
+                  {article.section}
+                </td>
                 <td>
                   <StatusBadge status={article.status} />
                 </td>
-                <td className="text-muted">{formatBylineDate(article.publishedAt)}</td>
+                <td className="text-muted">
+                  {formatBylineDate(article.publishedAt)}
+                </td>
                 <td className="space-x-3 px-4 text-right">
                   <Link href={`/admin/articulos/${article.id}`}>Editar</Link>
                   <button

@@ -16,7 +16,11 @@ type FirestoreDoc = {
   fields?: Record<string, FirestoreValue>;
 };
 
-function readString(fields: Record<string, FirestoreValue> | undefined, key: string, fallback = "") {
+function readString(
+  fields: Record<string, FirestoreValue> | undefined,
+  key: string,
+  fallback = "",
+) {
   return fields?.[key]?.stringValue ?? fallback;
 }
 
@@ -40,7 +44,8 @@ function docToArticle(doc: FirestoreDoc): Article | null {
     status,
     featured: Boolean(doc.fields.featured?.booleanValue),
     breaking: Boolean(doc.fields.breaking?.booleanValue),
-    publishedAt: doc.fields.publishedAt?.timestampValue ?? new Date().toISOString(),
+    publishedAt:
+      doc.fields.publishedAt?.timestampValue ?? new Date().toISOString(),
     updatedAt: doc.fields.updatedAt?.timestampValue ?? new Date().toISOString(),
   };
 }
@@ -74,7 +79,9 @@ export async function getPublishedArticles(): Promise<Article[]> {
             value: { stringValue: "published" },
           },
         },
-        orderBy: [{ field: { fieldPath: "publishedAt" }, direction: "DESCENDING" }],
+        orderBy: [
+          { field: { fieldPath: "publishedAt" }, direction: "DESCENDING" },
+        ],
         limit: 40,
       },
     });
@@ -89,7 +96,9 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
   return all.find((a) => a.slug === slug) ?? null;
 }
 
-export async function getArticlesBySection(section: SectionSlug): Promise<Article[]> {
+export async function getArticlesBySection(
+  section: SectionSlug,
+): Promise<Article[]> {
   const all = await getPublishedArticles();
   return all.filter((a) => a.section === section);
 }

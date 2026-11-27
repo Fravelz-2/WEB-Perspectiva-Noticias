@@ -44,12 +44,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       user,
       loading,
       configured,
-      isAdmin: Boolean(user?.email && adminEmails().includes(user.email.toLowerCase())),
+      isAdmin: Boolean(
+        user?.email && adminEmails().includes(user.email.toLowerCase()),
+      ),
       login: async (email, password) => {
         await signInWithEmailAndPassword(getFirebaseAuth(), email, password);
       },
       register: async (email, password) => {
-        await createUserWithEmailAndPassword(getFirebaseAuth(), email, password);
+        await createUserWithEmailAndPassword(
+          getFirebaseAuth(),
+          email,
+          password,
+        );
       },
       logout: async () => {
         await signOut(getFirebaseAuth());

@@ -48,7 +48,12 @@ async function loadFonts(): Promise<OgFont[]> {
       loadGoogleFont("Inter", 500),
     ]);
     return [
-      { name: "Playfair Display", data: playfair, weight: 700, style: "normal" },
+      {
+        name: "Playfair Display",
+        data: playfair,
+        weight: 700,
+        style: "normal",
+      },
       { name: "Inter", data: inter, weight: 500, style: "normal" },
     ];
   } catch {
@@ -115,52 +120,55 @@ export async function renderSiteOgImage() {
   ]);
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        background: PAPER,
+        color: INK,
+        padding: "36px 48px",
+      }}
+    >
+      <Hairline weight={3} />
+      <div style={{ display: "flex", height: 5 }} />
+      <Hairline weight={1} />
+
       <div
         style={{
-          width: "100%",
-          height: "100%",
           display: "flex",
+          flex: 1,
           flexDirection: "column",
-          background: PAPER,
-          color: INK,
-          padding: "36px 48px",
+          alignItems: "center",
+          justifyContent: "center",
         }}
       >
-        <Hairline weight={3} />
-        <div style={{ display: "flex", height: 5 }} />
-        <Hairline weight={1} />
-
+        <img
+          src={lockupSrc}
+          alt="Perspectiva Noticias"
+          width={LOCKUP.width}
+          height={LOCKUP.height}
+        />
         <div
           style={{
             display: "flex",
-            flex: 1,
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
+            marginTop: 8,
+            fontFamily: "Inter",
+            fontSize: 16,
+            letterSpacing: 3,
+            textTransform: "uppercase",
+            color: MUTED,
           }}
         >
-          <img src={lockupSrc} alt="Perspectiva Noticias" width={LOCKUP.width} height={LOCKUP.height} />
-          <div
-            style={{
-              display: "flex",
-              marginTop: 8,
-              fontFamily: "Inter",
-              fontSize: 16,
-              letterSpacing: 3,
-              textTransform: "uppercase",
-              color: MUTED,
-            }}
-          >
-            {SITE.city} · Periódico digital
-          </div>
+          {SITE.city} · Periódico digital
         </div>
-
-        <Hairline weight={1} />
-        <div style={{ display: "flex", height: 5 }} />
-        <Hairline weight={3} />
       </div>
-    ),
+
+      <Hairline weight={1} />
+      <div style={{ display: "flex", height: 5 }} />
+      <Hairline weight={3} />
+    </div>,
     { ...OG_SIZE, fonts },
   );
 }
@@ -179,125 +187,139 @@ export async function renderArticleOgImage(article: {
     loadCoverSrc(article.coverImage),
   ]);
 
-  const titleSize = article.title.length > 88 ? 42 : article.title.length > 56 ? 50 : 58;
+  const titleSize =
+    article.title.length > 88 ? 42 : article.title.length > 56 ? 50 : 58;
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        background: PAPER,
+        color: INK,
+      }}
+    >
       <div
         style={{
-          width: "100%",
-          height: "100%",
           display: "flex",
-          background: PAPER,
-          color: INK,
+          width: 520,
+          height: "100%",
+          overflow: "hidden",
+          background: "#1a1a1a",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            width: 520,
-            height: "100%",
-            overflow: "hidden",
-            background: "#1a1a1a",
-          }}
-        >
-          {coverSrc ? (
-            <img
-              src={coverSrc}
-              alt=""
-              width={520}
-              height={630}
-              style={{ objectFit: "cover", filter: "grayscale(1) contrast(1.08)" }}
-            />
-          ) : (
+        {coverSrc ? (
+          <img
+            src={coverSrc}
+            alt=""
+            width={520}
+            height={630}
+            style={{
+              objectFit: "cover",
+              filter: "grayscale(1) contrast(1.08)",
+            }}
+          />
+        ) : (
+          <div
+            style={{
+              display: "flex",
+              width: "100%",
+              height: "100%",
+              alignItems: "center",
+              justifyContent: "center",
+              background: PAPER,
+            }}
+          >
+            <img src={logoSrc} alt="" width={180} height={169} />
+          </div>
+        )}
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          flex: 1,
+          flexDirection: "column",
+          padding: "42px 44px",
+          justifyContent: "space-between",
+        }}
+      >
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div
+            style={{
+              display: "flex",
+              fontFamily: "Inter",
+              fontSize: 18,
+              letterSpacing: 5,
+              textTransform: "uppercase",
+              color: BLUE,
+            }}
+          >
+            {article.kicker || "Perspectiva"}
+          </div>
+          <div
+            style={{
+              display: "flex",
+              marginTop: 18,
+              fontFamily: "Playfair Display",
+              fontSize: titleSize,
+              lineHeight: 1.12,
+              fontWeight: 700,
+            }}
+          >
+            {article.title}
+          </div>
+          {article.dek ? (
             <div
               style={{
                 display: "flex",
-                width: "100%",
-                height: "100%",
-                alignItems: "center",
-                justifyContent: "center",
-                background: PAPER,
+                marginTop: 16,
+                fontFamily: "Inter",
+                fontSize: 22,
+                lineHeight: 1.35,
+                color: MUTED,
               }}
             >
-              <img src={logoSrc} alt="" width={180} height={169} />
+              {clipText(article.dek, 132)}
             </div>
-          )}
+          ) : null}
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            flex: 1,
-            flexDirection: "column",
-            padding: "42px 44px",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          {article.authorName ? (
             <div
               style={{
                 display: "flex",
+                marginBottom: 18,
                 fontFamily: "Inter",
-                fontSize: 18,
-                letterSpacing: 5,
-                textTransform: "uppercase",
-                color: BLUE,
+                fontSize: 16,
+                color: MUTED,
               }}
             >
-              {article.kicker || "Perspectiva"}
+              Por {article.authorName}
             </div>
-            <div
-              style={{
-                display: "flex",
-                marginTop: 18,
-                fontFamily: "Playfair Display",
-                fontSize: titleSize,
-                lineHeight: 1.12,
-                fontWeight: 700,
-              }}
-            >
-              {article.title}
-            </div>
-            {article.dek ? (
-              <div
-                style={{
-                  display: "flex",
-                  marginTop: 16,
-                  fontFamily: "Inter",
-                  fontSize: 22,
-                  lineHeight: 1.35,
-                  color: MUTED,
-                }}
-              >
-                {clipText(article.dek, 132)}
-              </div>
-            ) : null}
-          </div>
-
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            {article.authorName ? (
-              <div
-                style={{
-                  display: "flex",
-                  marginBottom: 18,
-                  fontFamily: "Inter",
-                  fontSize: 16,
-                  color: MUTED,
-                }}
-              >
-                Por {article.authorName}
-              </div>
-            ) : null}
-            <Hairline weight={1} />
-            <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 16 }}>
-              <img src={logoSrc} alt="" width={MARK.width} height={MARK.height} />
-              <img src={wordmarkSrc} alt="Perspectiva Noticias" width={WORDMARK.width} height={WORDMARK.height} />
-            </div>
+          ) : null}
+          <Hairline weight={1} />
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 14,
+              marginTop: 16,
+            }}
+          >
+            <img src={logoSrc} alt="" width={MARK.width} height={MARK.height} />
+            <img
+              src={wordmarkSrc}
+              alt="Perspectiva Noticias"
+              width={WORDMARK.width}
+              height={WORDMARK.height}
+            />
           </div>
         </div>
       </div>
-    ),
+    </div>,
     { ...OG_SIZE, fonts },
   );
 }

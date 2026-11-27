@@ -1,12 +1,7 @@
 export type ArticleStatus = "draft" | "published";
 
 export type SectionSlug =
-  | "politica"
-  | "economia"
-  | "mundo"
-  | "cultura"
-  | "opinion"
-  | "investigacion";
+  "politica" | "economia" | "mundo" | "cultura" | "opinion" | "investigacion";
 
 export type Article = {
   id: string;

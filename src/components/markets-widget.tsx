@@ -2,14 +2,17 @@ import { SEED_MARKETS } from "@/lib/seed-data";
 
 export function MarketsWidget() {
   return (
-    <aside className="border border-ink p-4">
-      <h2 className="font-[family-name:var(--font-sans)] text-[11px] uppercase tracking-[0.28em]">
+    <aside className="border-ink border p-4">
+      <h2 className="font-[family-name:var(--font-sans)] text-[11px] tracking-[0.28em] uppercase">
         Mercados
       </h2>
       <ul className="mt-3 divide-y divide-[var(--rule-soft)]">
         {SEED_MARKETS.map((row) => (
-          <li key={row.name} className="flex items-baseline justify-between py-2 text-sm">
-            <span className="font-[family-name:var(--font-sans)] text-[11px] uppercase tracking-[0.12em]">
+          <li
+            key={row.name}
+            className="flex items-baseline justify-between py-2 text-sm"
+          >
+            <span className="font-[family-name:var(--font-sans)] text-[11px] tracking-[0.12em] uppercase">
               {row.name}
             </span>
             <span className="tabular-nums">
@@ -21,7 +24,7 @@ export function MarketsWidget() {
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-[10px] text-muted font-[family-name:var(--font-sans)]">
+      <p className="text-muted mt-2 font-[family-name:var(--font-sans)] text-[10px]">
         Cifras indicativas de cierre. No constituyen recomendación.
       </p>
     </aside>

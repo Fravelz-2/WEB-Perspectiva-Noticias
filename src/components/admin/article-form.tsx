@@ -26,7 +26,9 @@ const empty: ArticleInput = {
 
 export function ArticleForm({ article }: { article?: Article }) {
   const router = useRouter();
-  const [form, setForm] = useState<ArticleInput>(article ? { ...article } : empty);
+  const [form, setForm] = useState<ArticleInput>(
+    article ? { ...article } : empty,
+  );
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
 
@@ -40,7 +42,16 @@ export function ArticleForm({ article }: { article?: Article }) {
     setError("");
     try {
       const slug = form.slug || slugify(form.title);
-      await saveArticle({ ...form, slug, kicker: SECTIONS.find((s) => s.slug === form.section)?.kicker ?? form.kicker }, article?.id);
+      await saveArticle(
+        {
+          ...form,
+          slug,
+          kicker:
+            SECTIONS.find((s) => s.slug === form.section)?.kicker ??
+            form.kicker,
+        },
+        article?.id,
+      );
       router.push("/admin/articulos");
       router.refresh();
     } catch (err) {
@@ -51,7 +62,10 @@ export function ArticleForm({ article }: { article?: Article }) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="max-w-3xl space-y-4 font-[family-name:var(--font-sans)]">
+    <form
+      onSubmit={onSubmit}
+      className="max-w-3xl space-y-4 font-[family-name:var(--font-sans)]"
+    >
       <label className="block text-sm">
         Titular
         <input
@@ -61,7 +75,7 @@ export function ArticleForm({ article }: { article?: Article }) {
             set("title", e.target.value);
             if (!article) set("slug", slugify(e.target.value));
           }}
-          className="mt-1 w-full border border-ink bg-paper px-3 py-2"
+          className="border-ink bg-paper mt-1 w-full border px-3 py-2"
         />
       </label>
       <label className="block text-sm">
@@ -71,7 +85,7 @@ export function ArticleForm({ article }: { article?: Article }) {
           value={form.dek}
           onChange={(e) => set("dek", e.target.value)}
           rows={3}
-          className="mt-1 w-full border border-ink bg-paper px-3 py-2"
+          className="border-ink bg-paper mt-1 w-full border px-3 py-2"
         />
       </label>
       <label className="block text-sm">
@@ -81,7 +95,7 @@ export function ArticleForm({ article }: { article?: Article }) {
           value={form.body}
           onChange={(e) => set("body", e.target.value)}
           rows={14}
-          className="mt-1 w-full border border-ink bg-paper px-3 py-2 font-serif"
+          className="border-ink bg-paper mt-1 w-full border px-3 py-2 font-serif"
         />
       </label>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -90,7 +104,7 @@ export function ArticleForm({ article }: { article?: Article }) {
           <select
             value={form.section}
             onChange={(e) => set("section", e.target.value as SectionSlug)}
-            className="mt-1 w-full border border-ink bg-paper px-3 py-2"
+            className="border-ink bg-paper mt-1 w-full border px-3 py-2"
           >
             {SECTIONS.map((s) => (
               <option key={s.slug} value={s.slug}>
@@ -104,7 +118,7 @@ export function ArticleForm({ article }: { article?: Article }) {
           <select
             value={form.status}
             onChange={(e) => set("status", e.target.value as Article["status"])}
-            className="mt-1 w-full border border-ink bg-paper px-3 py-2"
+            className="border-ink bg-paper mt-1 w-full border px-3 py-2"
           >
             <option value="draft">Borrador</option>
             <option value="published">Publicado</option>
@@ -115,7 +129,7 @@ export function ArticleForm({ article }: { article?: Article }) {
           <input
             value={form.authorName}
             onChange={(e) => set("authorName", e.target.value)}
-            className="mt-1 w-full border border-ink bg-paper px-3 py-2"
+            className="border-ink bg-paper mt-1 w-full border px-3 py-2"
           />
         </label>
         <label className="block text-sm">
@@ -123,7 +137,7 @@ export function ArticleForm({ article }: { article?: Article }) {
           <input
             value={form.authorTitle}
             onChange={(e) => set("authorTitle", e.target.value)}
-            className="mt-1 w-full border border-ink bg-paper px-3 py-2"
+            className="border-ink bg-paper mt-1 w-full border px-3 py-2"
           />
         </label>
       </div>
@@ -132,7 +146,7 @@ export function ArticleForm({ article }: { article?: Article }) {
         <input
           value={form.coverImage}
           onChange={(e) => set("coverImage", e.target.value)}
-          className="mt-1 w-full border border-ink bg-paper px-3 py-2"
+          className="border-ink bg-paper mt-1 w-full border px-3 py-2"
         />
       </label>
       <label className="block text-sm">
@@ -140,7 +154,7 @@ export function ArticleForm({ article }: { article?: Article }) {
         <input
           value={form.coverCaption}
           onChange={(e) => set("coverCaption", e.target.value)}
-          className="mt-1 w-full border border-ink bg-paper px-3 py-2"
+          className="border-ink bg-paper mt-1 w-full border px-3 py-2"
         />
       </label>
       <div className="flex gap-6 text-sm">
@@ -161,11 +175,11 @@ export function ArticleForm({ article }: { article?: Article }) {
           Última hora
         </label>
       </div>
-      {error ? <p className="text-sm text-breaking">{error}</p> : null}
+      {error ? <p className="text-breaking text-sm">{error}</p> : null}
       <button
         type="submit"
         disabled={saving}
-        className="border border-ink bg-ink px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-paper disabled:opacity-60"
+        className="border-ink bg-ink text-paper border px-4 py-2 text-[11px] tracking-[0.18em] uppercase disabled:opacity-60"
       >
         {saving ? "Guardando…" : "Guardar"}
       </button>

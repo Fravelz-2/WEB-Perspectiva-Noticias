@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Oswald, Playfair_Display, Source_Serif_4 } from "next/font/google";
+import {
+  Inter,
+  Oswald,
+  Playfair_Display,
+  Source_Serif_4,
+} from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { CHANNELS } from "@/lib/channels";
 import "./globals.css";
@@ -59,7 +64,11 @@ const organizationJsonLd = {
   sameAs: CHANNELS.map((channel) => channel.href),
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="es" suppressHydrationWarning>
       <body
@@ -67,7 +76,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       >
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(organizationJsonLd),
+          }}
         />
         <ThemeProvider>{children}</ThemeProvider>
       </body>

@@ -9,7 +9,7 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
     <button
       type="button"
       onClick={toggle}
-      className="border border-ink px-2 py-1 text-[10px] uppercase tracking-[0.18em] font-[family-name:var(--font-sans)] hover:bg-ink hover:text-paper transition-colors"
+      className="border-ink hover:bg-ink hover:text-paper border px-2 py-1 font-[family-name:var(--font-sans)] text-[10px] tracking-[0.18em] uppercase transition-colors"
       aria-label={`Cambiar a modo ${label}`}
     >
       {compact ? (theme === "paper" ? "Oscuro" : "Claro") : `Edición ${label}`}
