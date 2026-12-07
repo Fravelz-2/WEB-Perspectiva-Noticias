@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EditionShell } from "@/components/edition-shell";
 import { MarketsWidget } from "@/components/markets-widget";
+import { MobileAppSection } from "@/components/mobile-app-section";
 import { PressPhoto } from "@/components/press-photo";
 import { StoryLink, StoryRow } from "@/components/story-link";
 import { WeatherWidget } from "@/components/weather-widget";
@@ -126,6 +127,8 @@ export default async function HomePage() {
             <StoryLink key={article.id} article={article} />
           ))}
         </section>
+
+        <MobileAppSection />
       </main>
     </EditionShell>
   );

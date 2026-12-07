@@ -134,6 +134,7 @@ function NavLinks({
       slug: s.slug,
       label: s.label,
     })),
+    { href: "/#app", slug: "app", label: "App" },
   ];
 
   return (
