@@ -15,11 +15,13 @@ export type MobileApp = {
   screenshots: AppScreenshot[];
 };
 
-// Mientras `playStoreUrl` y `apkUrl` sean `undefined`, los botones se muestran
-// como "Próximamente". No añadir URLs hasta que existan de verdad.
+// Mientras `playStoreUrl` sea `undefined`, su botón se muestra como "Próximamente".
+// No añadir esa URL hasta que la ficha exista de verdad. `apkUrl` apunta al APK que
+// sirve este mismo sitio (`public/downloads/`); al compilar otra versión, reemplaza
+// el archivo y conserva el nombre.
 export const mobileApp: MobileApp = {
   playStoreUrl: undefined,
-  apkUrl: undefined,
+  apkUrl: "/downloads/perspectiva-noticias.apk",
   title: "Perspectiva Noticias, también en tu móvil",
   description:
     "Lee la última edición, guarda artículos y sigue el canal del estudio desde la app. Lee de la misma fuente editorial que esta web.",
