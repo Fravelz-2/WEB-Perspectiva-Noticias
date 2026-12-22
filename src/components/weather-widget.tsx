@@ -1,50 +1,36 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { loadWeather, type Weather } from "@/lib/weather";
 import { IconCloud } from "./icons";
 
-type Weather = {
-  temp: number;
-  humidity: number;
-  wind: number;
-};
-
-async function loadWeather(): Promise<Weather> {
-  const res = await fetch(
-    "https://api.open-meteo.com/v1/forecast?latitude=4.711&longitude=-74.0721&current=temperature_2m,relative_humidity_2m,wind_speed_10m",
-  );
-  const data = await res.json();
-  return {
-    temp: Math.round(data.current.temperature_2m),
-    humidity: Math.round(data.current.relative_humidity_2m),
-    wind: Math.round(data.current.wind_speed_10m),
-  };
+function useWeather() {
+  const [weather, setWeather] = useState<Weather | null>(null);
+  useEffect(() => {
+    let active = true;
+    loadWeather().then((data) => {
+      if (active) setWeather(data);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+  return weather;
 }
 
 export function WeatherChip() {
-  const [temp, setTemp] = useState<number | null>(null);
-  useEffect(() => {
-    loadWeather()
-      .then((w) => setTemp(w.temp))
-      .catch(() => setTemp(15));
-  }, []);
-  if (temp === null) return null;
+  const weather = useWeather();
+  if (!weather) return null;
   return (
     <>
       <span aria-hidden>|</span>
-      <span>{temp}°C</span>
+      <span>{weather.temp}°C</span>
     </>
   );
 }
 
 export function WeatherWidget() {
-  const [weather, setWeather] = useState<Weather | null>(null);
-
-  useEffect(() => {
-    loadWeather()
-      .then(setWeather)
-      .catch(() => setWeather({ temp: 15, humidity: 82, wind: 8 }));
-  }, []);
+  const weather = useWeather();
 
   return (
     <aside className="border-ink border p-4">

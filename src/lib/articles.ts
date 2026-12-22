@@ -1,9 +1,25 @@
-import type { Article, ArticleStatus, SectionSlug } from "./types";
+import { cache } from "react";
+import type { Article, SectionSlug } from "./types";
 import { SEED_ARTICLES } from "./seed-data";
 
 const PROJECT = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
 const API_KEY = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
 const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
+
+const EDITION_LIMIT = 40;
+const published = {
+  fieldFilter: {
+    field: { fieldPath: "status" },
+    op: "EQUAL",
+    value: { stringValue: "published" },
+  },
+};
+
+function asExample(article: Article): Article {
+  return { ...article, title: `[Ejemplo] ${article.title}`, breaking: false };
+}
+
+const examples = SEED_ARTICLES.map(asExample);
 
 type FirestoreValue = {
   stringValue?: string;
@@ -27,9 +43,10 @@ function readString(
 function docToArticle(doc: FirestoreDoc): Article | null {
   if (!doc.fields) return null;
   const id = doc.name?.split("/").pop() ?? readString(doc.fields, "slug");
-  const status = readString(doc.fields, "status", "draft") as ArticleStatus;
+  const status = readString(doc.fields, "status");
+  if (status !== "published") return null;
   const section = readString(doc.fields, "section", "politica") as SectionSlug;
-  return {
+  const article: Article = {
     id,
     title: readString(doc.fields, "title"),
     slug: readString(doc.fields, "slug", id),
@@ -48,6 +65,18 @@ function docToArticle(doc: FirestoreDoc): Article | null {
       doc.fields.publishedAt?.timestampValue ?? new Date().toISOString(),
     updatedAt: doc.fields.updatedAt?.timestampValue ?? new Date().toISOString(),
   };
+  // Recognize the same bundled examples as the mobile reader, even when
+  // Firestore stores their dates without fractional seconds.
+  const sample = SEED_ARTICLES.some(
+    (item) =>
+      item.slug === article.slug &&
+      item.title === article.title &&
+      item.body === article.body &&
+      Date.parse(item.publishedAt) === Date.parse(article.publishedAt),
+  );
+  return sample || doc.fields.isExample?.booleanValue
+    ? asExample(article)
+    : article;
 }
 
 async function runQuery(body: unknown): Promise<Article[]> {
@@ -56,6 +85,7 @@ async function runQuery(body: unknown): Promise<Article[]> {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(8000),
     next: { revalidate: 60 },
   });
   if (!res.ok) return [];
@@ -67,34 +97,61 @@ async function runQuery(body: unknown): Promise<Article[]> {
     .filter((a): a is Article => Boolean(a));
 }
 
-export async function getPublishedArticles(): Promise<Article[]> {
+// Reuse one Firestore POST across metadata, article, section and ticker
+// within a server render. Next's data cache revalidates across requests.
+export const getPublishedArticles = cache(async (): Promise<Article[]> => {
   try {
     const articles = await runQuery({
       structuredQuery: {
         from: [{ collectionId: "articles" }],
-        where: {
-          fieldFilter: {
-            field: { fieldPath: "status" },
-            op: "EQUAL",
-            value: { stringValue: "published" },
-          },
-        },
+        where: published,
         orderBy: [
           { field: { fieldPath: "publishedAt" }, direction: "DESCENDING" },
         ],
-        limit: 40,
+        limit: EDITION_LIMIT,
       },
     });
-    return articles.length ? articles : SEED_ARTICLES;
+    return articles.length ? articles : examples;
   } catch {
-    return SEED_ARTICLES;
+    return examples;
   }
-}
+});
 
-export async function getArticleBySlug(slug: string): Promise<Article | null> {
-  const all = await getPublishedArticles();
-  return all.find((a) => a.slug === slug) ?? null;
-}
+export const getArticleBySlug = cache(
+  async (slug: string): Promise<Article | null> => {
+    const all = await getPublishedArticles();
+    const current = all.find((article) => article.slug === slug);
+    if (current || all.length < EDITION_LIMIT) return current ?? null;
+
+    // Saved links outlive the homepage. Fetch just the missing public article.
+    try {
+      const [article] = await runQuery({
+        structuredQuery: {
+          from: [{ collectionId: "articles" }],
+          where: {
+            compositeFilter: {
+              op: "AND",
+              filters: [
+                published,
+                {
+                  fieldFilter: {
+                    field: { fieldPath: "slug" },
+                    op: "EQUAL",
+                    value: { stringValue: slug },
+                  },
+                },
+              ],
+            },
+          },
+          limit: 1,
+        },
+      });
+      return article?.slug === slug ? article : null;
+    } catch {
+      return null;
+    }
+  },
+);
 
 export async function getArticlesBySection(
   section: SectionSlug,

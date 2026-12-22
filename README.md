@@ -8,9 +8,9 @@
   <img src="docs/mockups/perspectiva-home-oscuro.png" alt="Boceto de la portada oscura del periódico" width="800">
 </p>
 
-<p align="center">Periódico público en Firebase. Sin piezas, la portada se ve vacía.</p>
+<p align="center">Periódico público en Firebase con lector móvil y edición de ejemplo.</p>
 
-Medio real, en blanco y negro, proyecto Firebase `perspectiva-noticias` en `southamerica-east1`. El repo se siente menos cerrado: hay CI y no hay pruebas.
+Medio real, en blanco y negro, proyecto Firebase `perspectiva-noticias` en `southamerica-east1`. La portada y la app consultan los 40 artículos publicados más recientes.
 
 <p align="center">
   <a href="https://github.com/FraVelz/WEB-Perspectiva-Noticias/actions/workflows/ci.yml"><img src="https://github.com/FraVelz/WEB-Perspectiva-Noticias/actions/workflows/ci.yml/badge.svg" alt="Estado de CI"></a>
@@ -30,10 +30,10 @@ Medio real, en blanco y negro, proyecto Firebase `perspectiva-noticias` en `sout
 
 - Periódico público con portada, artículo y admin.
 - Firebase para el contenido publicado.
-- CI en `ci.yml`. Sin suite de pruebas.
+- Pruebas con Vitest y validación continua en `ci.yml`.
 
 > [!NOTE]
-> Sin piezas publicadas, la portada se ve vacía. El medio se entiende cuando hay artículos.
+> Si falta la configuración, falla Firestore o no hay artículos, la web muestra ejemplos identificados y sin alertas de última hora. Los enlaces guardados también permiten abrir artículos publicados que ya salieron de la portada.
 
 ## Tecnologías
 
@@ -50,14 +50,14 @@ npm run dev
 ```
 
 > [!IMPORTANT]
-> Copia `.env.example` a `.env.local` antes de `npm run dev`. No hay script `npm test`.
+> Copia `.env.example` a `.env.local` antes de `npm run dev`. Ejecuta `npm test` para verificar la lectura de artículos y la descarga de la app.
 
 ## Uso
 
-`npm run seed` ejecuta `node scripts/seed-articles.mjs` y carga piezas de ejemplo.
+`npm run seed` ejecuta `scripts/seed-articles.ts` y escribe piezas de ejemplo en Firestore.
 
 > [!TIP]
-> Publica al menos una pieza antes de enseñar la portada. Si no, parece un cascarón.
+> Comprueba la portada con contenido editorial antes del lanzamiento.
 
 ## Contribuir
 

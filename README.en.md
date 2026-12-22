@@ -8,9 +8,9 @@
   <img src="docs/mockups/perspectiva-home-oscuro.png" alt="Mockup of the newspaper dark homepage" width="800">
 </p>
 
-<p align="center">A public newspaper on Firebase. With no pieces, the homepage looks empty.</p>
+<p align="center">A public newspaper on Firebase with a mobile reader and a sample edition.</p>
 
-A real black-and-white paper, Firebase project `perspectiva-noticias` in `southamerica-east1`. The repo feels less finished: it has CI and it has no tests.
+A real black-and-white paper, Firebase project `perspectiva-noticias` in `southamerica-east1`. The homepage and app both fetch the 40 most recently published articles.
 
 <p align="center">
   <a href="https://github.com/FraVelz/WEB-Perspectiva-Noticias/actions/workflows/ci.yml"><img src="https://github.com/FraVelz/WEB-Perspectiva-Noticias/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
@@ -30,10 +30,10 @@ A real black-and-white paper, Firebase project `perspectiva-noticias` in `southa
 
 - A public paper with homepage, article, and admin.
 - Firebase for published content.
-- CI in `ci.yml`. No test suite.
+- Vitest tests and continuous integration in `ci.yml`.
 
 > [!NOTE]
-> Without published pieces, the homepage looks empty. The paper makes sense when there are articles.
+> If configuration is missing, Firestore fails or no articles are available, the website shows labeled samples without breaking news alerts. Saved links can also open published articles that have left the homepage.
 
 ## Tech stack
 
@@ -50,14 +50,14 @@ npm run dev
 ```
 
 > [!IMPORTANT]
-> Copy `.env.example` to `.env.local` before `npm run dev`. There is no `npm test` script.
+> Copy `.env.example` to `.env.local` before `npm run dev`. Run `npm test` to check article retrieval and mobile app downloads.
 
 ## Usage
 
-`npm run seed` runs `node scripts/seed-articles.mjs` and loads sample pieces.
+`npm run seed` runs `scripts/seed-articles.ts` and writes sample articles to Firestore.
 
 > [!TIP]
-> Publish at least one piece before showing the homepage. Otherwise it looks like a shell.
+> Check the homepage with editorial content before launch.
 
 ## Contributing
 
