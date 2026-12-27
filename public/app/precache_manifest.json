@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "url": "assets/AssetManifest.97929c90.bin",
+      "hash": "97929c90",
+      "size": 1652,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/AssetManifest.bin.8e1cf0be.json",
+      "hash": "8e1cf0be",
+      "size": 2206,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/FontManifest.14fc95e3.json",
+      "hash": "14fc95e3",
+      "size": 282,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/NOTICES.97a0d73e",
+      "hash": "97a0d73e",
+      "size": 1385826,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/brand/channel-avatar.da6f478f.webp",
+      "hash": "da6f478f",
+      "size": 9602,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/brand/channel-banner.cacec2a4.webp",
+      "hash": "cacec2a4",
+      "size": 23526,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/brand/mark.e3c09b9b.webp",
+      "hash": "e3c09b9b",
+      "size": 16160,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/brand/opening.40bca8f9.webp",
+      "hash": "40bca8f9",
+      "size": 16588,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/brand/opening.f3943025.mp4",
+      "hash": "f3943025",
+      "size": 379266,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/brand/studio.2a4135a5.webp",
+      "hash": "2a4135a5",
+      "size": 18996,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/brand/studio.a5c9f6a0.mp4",
+      "hash": "a5c9f6a0",
+      "size": 370463,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/playfair-OFL.566be814.txt",
+      "hash": "566be814",
+      "size": 4449,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/playfair-bold.adefc53e.ttf",
+      "hash": "adefc53e",
+      "size": 123536,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/source-serif-OFL.5f94c3fd.txt",
+      "hash": "5f94c3fd",
+      "size": 4400,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/fonts/source-serif-regular.f0190049.ttf",
+      "hash": "f0190049",
+      "size": 194464,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/news/edition.d674c444.json",
+      "hash": "d674c444",
+      "size": 17571,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/news/press/bogota-noche.034e4d37.webp",
+      "hash": "034e4d37",
+      "size": 63134,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/news/press/capitolio-nacional.c4a0b212.webp",
+      "hash": "c4a0b212",
+      "size": 58028,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/news/press/caribe-prensa.b017de06.webp",
+      "hash": "b017de06",
+      "size": 49514,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/news/press/dolar-prensa.f69959a5.webp",
+      "hash": "f69959a5",
+      "size": 70366,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/news/press/mazo-prensa.fcf60845.webp",
+      "hash": "fcf60845",
+      "size": 64278,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/assets/news/press/plaza-bolivar.8b2b6797.webp",
+      "hash": "8b2b6797",
+      "size": 78820,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/fonts/MaterialIcons-Regular.0d4c415e.otf",
+      "hash": "0d4c415e",
+      "size": 7900,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/packages/material_ui/shaders/ink_sparkle.2dca5ab9.frag",
+      "hash": "2dca5ab9",
+      "size": 8890,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/shaders/ink_sparkle.2dca5ab9.frag",
+      "hash": "2dca5ab9",
+      "size": 8890,
+      "urlHashed": true
+    },
+    {
+      "url": "assets/shaders/stretch_effect.ab412f07.frag",
+      "hash": "ab412f07",
+      "size": 6737,
+      "urlHashed": true
+    },
+    {
+      "url": "favicon.png",
+      "hash": "6a75b242",
+      "size": 2036,
+      "urlHashed": false
+    },
+    {
+      "url": "flutter.js",
+      "hash": "d2e7708f",
+      "size": 13169,
+      "urlHashed": false
+    },
+    {
+      "url": "flutter_bootstrap.js",
+      "hash": "4432790a",
+      "size": 14582,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-192.png",
+      "hash": "63949433",
+      "size": 27561,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-512.png",
+      "hash": "e102cd73",
+      "size": 135884,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-maskable-192.png",
+      "hash": "6e1ec39c",
+      "size": 14985,
+      "urlHashed": false
+    },
+    {
+      "url": "icons/Icon-maskable-512.png",
+      "hash": "8e428de2",
+      "size": 73180,
+      "urlHashed": false
+    },
+    {
+      "url": "index.html",
+      "hash": "234de913",
+      "size": 2466,
+      "urlHashed": false
+    },
+    {
+      "url": "main.dart.8528a2a4.js",
+      "hash": "8528a2a4",
+      "size": 3552698,
+      "urlHashed": true
+    },
+    {
+      "url": "manifest.json",
+      "hash": "2f64caf2",
+      "size": 988,
+      "urlHashed": false
+    },
+    {
+      "url": "version.json",
+      "hash": "bc74da26",
+      "size": 110,
+      "urlHashed": false
+    }
+  ]
+}

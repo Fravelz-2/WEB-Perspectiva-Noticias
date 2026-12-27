@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandMark, Tagline } from "./brand-mark";
 import { ChannelLinks } from "./channel-links";
+import { mobileApp } from "@/content/mobileApp";
 import { SECTIONS } from "@/lib/sections";
 
 export function SiteFooter() {
@@ -37,6 +38,10 @@ export function SiteFooter() {
             </li>
             <li>
               <Link href="/suscribirse">Edición digital</Link>
+            </li>
+            <li>
+              {/* La app Flutter no es una ruta de Next: enlace normal, no next/link. */}
+              <a href={mobileApp.webAppUrl}>App en el navegador</a>
             </li>
             <li>
               <a href="mailto:redaccion@perspectivanoticias.co">

@@ -59,6 +59,16 @@ npm run dev
 > [!TIP]
 > Comprueba la portada con contenido editorial antes del lanzamiento.
 
+### App en el navegador (`/app`)
+
+`public/app/` es la app Flutter (repo `perspectiva-noticias-app`) compilada para web; el sitio la sirve en `/app` y la enlaza como «Leer en el navegador». Vercel no tiene Flutter, así que el build se versiona aquí. Para actualizarla:
+
+```bash
+scripts/build-app-web.sh [ruta-al-repo-flutter]   # por defecto ../../monorepos/perspectiva-noticias-app
+```
+
+El script compila con `--base-href /app/ --web-content-hash`, sustituye `public/app/` entera y anota el commit de la app en `public/app/BUILD_COMMIT.txt`. CanvasKit se carga desde `gstatic.com`, así que su copia local no se versiona. No guardes otros archivos en `public/app/`: las capturas de la landing están en `public/app-capturas/`.
+
 ## Contribuir
 
 Repositorio de [FraVelz](https://github.com/FraVelz). El admin usa los correos de `NEXT_PUBLIC_ADMIN_EMAILS`.

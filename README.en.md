@@ -59,6 +59,10 @@ npm run dev
 > [!TIP]
 > Check the homepage with editorial content before launch.
 
+### App in the browser (`/app`)
+
+`public/app/` holds the Flutter app (repo `perspectiva-noticias-app`) built for the web; the site serves it at `/app` and links to it as "Leer en el navegador". Vercel has no Flutter, so the build is committed here. To update it run `scripts/build-app-web.sh [path-to-flutter-repo]`. It builds with `--base-href /app/ --web-content-hash`, replaces all of `public/app/` and records the app commit in `public/app/BUILD_COMMIT.txt`. CanvasKit loads from `gstatic.com`, so its local copy is not committed. Keep other files out of `public/app/`: landing screenshots live in `public/app-capturas/`.
+
 ## Contributing
 
 Repository by [FraVelz](https://github.com/FraVelz). Admin uses the emails in `NEXT_PUBLIC_ADMIN_EMAILS`.

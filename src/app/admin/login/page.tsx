@@ -44,6 +44,8 @@ export default function AdminLoginPage() {
           <input
             type="email"
             required
+            aria-label="Correo"
+            autoComplete="email"
             placeholder="Correo"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -53,6 +55,8 @@ export default function AdminLoginPage() {
             type="password"
             required
             minLength={6}
+            aria-label="Contraseña"
+            autoComplete="current-password"
             placeholder="Contraseña"
             value={password}
             onChange={(e) => setPassword(e.target.value)}

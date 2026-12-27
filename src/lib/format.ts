@@ -11,15 +11,17 @@ export function formatEditionDate(date = new Date()) {
   return raw.charAt(0).toUpperCase() + raw.slice(1);
 }
 
+const bylineFormatter = new Intl.DateTimeFormat("es-CO", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "America/Bogota",
+});
+
 export function formatBylineDate(iso: string) {
-  return new Intl.DateTimeFormat("es-CO", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "America/Bogota",
-  }).format(new Date(iso));
+  return bylineFormatter.format(new Date(iso));
 }
 
 export function relativeTime(iso: string) {

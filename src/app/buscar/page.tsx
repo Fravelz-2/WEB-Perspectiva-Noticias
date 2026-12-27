@@ -25,8 +25,13 @@ export default async function SearchPage({
           Buscar
         </h1>
         <form className="mt-6">
+          <label htmlFor="q" className="sr-only">
+            Buscar en la edición
+          </label>
           <input
+            id="q"
             name="q"
+            type="search"
             defaultValue={q}
             placeholder="Titular, autor o palabra clave"
             className="border-ink bg-paper w-full border px-3 py-2 font-[family-name:var(--font-sans)] outline-none"

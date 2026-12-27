@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -52,5 +52,31 @@ describe("MobileAppSection", () => {
       /<a [^>]*href="https:\/\/example\.test\/app\.apk"[^>]*download=""[^>]*>Descargar APK<\/a>/,
     );
     expect(html).not.toContain("Próximamente");
+  });
+
+  it("enlaza a la app web servida en /app con un enlace normal", () => {
+    expect(mobileApp.webAppUrl).toBe("/app");
+    // El build de Flutter (scripts/build-app-web.sh) debe estar en public/app/.
+    const index = path.join(process.cwd(), "public", "app", "index.html");
+    expect(existsSync(index)).toBe(true);
+    expect(readFileSync(index, "utf8")).toContain('<base href="/app/">');
+    const html = renderToStaticMarkup(<MobileAppSection />);
+    expect(html).toMatch(/<a href="\/app"[^>]*>Leer en el navegador<\/a>/);
+    expect(html).not.toMatch(/href="\/app"[^>]*target=/);
+  });
+
+  it("no muestra el botón de la app web si no hay URL", () => {
+    const html = renderToStaticMarkup(
+      <MobileAppSection app={{ ...mobileApp, webAppUrl: undefined }} />,
+    );
+    expect(html).not.toContain("Leer en el navegador");
+  });
+
+  it("las capturas existen en public/", () => {
+    for (const shot of mobileApp.screenshots) {
+      expect(existsSync(path.join(process.cwd(), "public", shot.src))).toBe(
+        true,
+      );
+    }
   });
 });

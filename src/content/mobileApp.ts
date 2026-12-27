@@ -9,6 +9,8 @@ export type MobileApp = {
   playStoreUrl?: string;
   /** URL de descarga directa del APK. Se rellena al publicar el archivo. */
   apkUrl?: string;
+  /** La misma app compilada para web (`scripts/build-app-web.sh`), servida en `/app/`. */
+  webAppUrl?: string;
   title: string;
   description: string;
   features: string[];
@@ -22,6 +24,7 @@ export type MobileApp = {
 export const mobileApp: MobileApp = {
   playStoreUrl: undefined,
   apkUrl: "/downloads/perspectiva-noticias.apk",
+  webAppUrl: "/app",
   title: "Perspectiva Noticias, también en tu móvil",
   description:
     "Lee la última edición, guarda artículos y sigue el canal del estudio desde la app. Lee de la misma fuente editorial que esta web.",
@@ -35,22 +38,22 @@ export const mobileApp: MobileApp = {
   ],
   screenshots: [
     {
-      src: "/app/01-portada.webp",
+      src: "/app-capturas/01-portada.webp",
       alt: "Portada de la app Perspectiva Noticias con la última edición",
       caption: "Portada",
     },
     {
-      src: "/app/02-articulo.webp",
+      src: "/app-capturas/02-articulo.webp",
       alt: "Lector de artículos de la app Perspectiva Noticias",
       caption: "Lector de artículos",
     },
     {
-      src: "/app/03-buscar.webp",
+      src: "/app-capturas/03-buscar.webp",
       alt: "Pantalla de búsqueda de la app Perspectiva Noticias",
       caption: "Búsqueda",
     },
     {
-      src: "/app/04-canal.webp",
+      src: "/app-capturas/04-canal.webp",
       alt: "Canal con las animaciones del estudio en la app Perspectiva Noticias",
       caption: "Canal",
     },

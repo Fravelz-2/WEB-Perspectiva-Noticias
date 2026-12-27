@@ -81,6 +81,25 @@ export function MobileAppSection({ app = mobileApp }: { app?: MobileApp }) {
             ))}
           </ul>
 
+          {app.webAppUrl ? (
+            <div className="mt-6">
+              <h3 className="font-[family-name:var(--font-sans)] text-[11px] tracking-[0.22em] uppercase">
+                Sin instalar nada
+              </h3>
+              {/* Enlace normal, no next/link: /app/ es la app Flutter, no una página de Next. */}
+              <a
+                href={app.webAppUrl}
+                className={`${BUTTON_BASE} border-ink bg-ink text-paper hover:bg-blue hover:border-blue hover:text-paper ${FOCUS} mt-3 cursor-pointer`}
+              >
+                Leer en el navegador
+              </a>
+              <p className="text-muted mt-3 max-w-xl text-[13px] leading-snug">
+                La app completa (canal, «Para ti», guardados y ajustes) en tu
+                navegador, en el móvil o en el ordenador.
+              </p>
+            </div>
+          ) : null}
+
           <div className="mt-6">
             <h3 className="font-[family-name:var(--font-sans)] text-[11px] tracking-[0.22em] uppercase">
               Descarga la app
