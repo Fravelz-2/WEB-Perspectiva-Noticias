@@ -1,5 +1,4 @@
 import type { Article } from "@/lib/types";
-import { AppPromoModal } from "./app-promo-modal";
 import { BreakingTicker } from "./breaking-ticker";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
@@ -19,7 +18,6 @@ export function EditionShell({
       {children}
       <SiteFooter />
       <BreakingTicker items={ticker} />
-      <AppPromoModal />
     </div>
   );
 }
